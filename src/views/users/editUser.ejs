@@ -1,24 +1,46 @@
-<div class="container">
-  <div class="row">
-    <form action="/put-crud" method="post">
-      <!-- Trường ẩn lưu ID -->
-      <input type="text" class="form-control" id="id" name="id" value="<%=data.id%>" hidden>
-      
-      <div class="form-row">
-        <div class="form-group col-md-6">
-          <label for="inputEmail4">First Name</label>
-          <input type="text" class="form-control" id="firstName" name="firstName" value="<%=data.firstName%>">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit User</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f8f9fa; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 15px; }
+        .form-control { width: 100%; padding: 8px; border: 1px solid #ced4da; border-radius: 4px; box-sizing: border-box; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .btn-primary { background-color: #007bff; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; }
+        .btn-primary:hover { background-color: #0056b3; }
+        .form-row { display: flex; gap: 15px; flex-wrap: wrap; }
+        .col-md-6 { flex: 1; min-width: 200px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 style="margin-top: 0;">Edit User</h2>
+        <div class="row">
+            <form action="/put-crud" method="post">
+                <!-- Trường ẩn lưu ID -->
+                <input type="text" class="form-control" id="id" name="id" value="<%=data.id%>" hidden>
+                
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="inputEmail4">First Name</label>
+                        <input type="text" class="form-control" id="firstName" name="firstName" value="<%=data.firstName%>">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="inputPassword4">Last Name</label>
+                        <input type="text" class="form-control" id="lastName" name="lastName" value="<%=data.lastName%>">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="inputAddress">Address</label>
+                    <input type="text" class="form-control" id="address" placeholder="1234 Main St" name="address" value="<%=data.address%>">
+                </div>
+                <button type="submit" class="btn btn-primary">Update</button>
+            </form>
         </div>
-        <div class="form-group col-md-6">
-          <label for="inputPassword4">Last Name</label>
-          <input type="text" class="form-control" id="lastName" name="lastName" value="<%=data.lastName%>">
-        </div>
-      </div>
-      <div class="form-group">
-        <label for="inputAddress">Address</label>
-        <input type="text" class="form-control" id="address" placeholder="1234 Main St" name="address" value="<%=data.address%>">
-      </div>
-      <button type="submit" class="btn btn-primary">Update</button>
-    </form>
-  </div>
-</div>
+    </div>
+</body>
+</html>

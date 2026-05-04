@@ -1,23 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User List</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f8f9fa; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #007bff; color: white; }
+        tr:hover { background-color: #f1f1f1; }
+        a { color: #007bff; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .action-links a { margin-right: 10px; }
+    </style>
+</head>
 <body>
-  <table style="width:100%">
-    <tr>
-      <th>Email</th>
-      <th>First Name</th>
-      <th>Last Name</th>
-      <th>Address</th>
-      <th>Action</th>
-    </tr>
-    <% for(let i=0; i < datalist.length; i++) { %>
-    <tr>
-      <td><%= datalist[i].email %></td>
-      <td><%= datalist[i].firstName %></td>
-      <td><%= datalist[i].lastName %></td>
-      <td><%= datalist[i].address %></td>
-      <td>
-        <a href="/edit-crud?id=<%= datalist[i].id %>">Edit</a> || 
-        <a href="/delete-crud?id=<%= datalist[i].id %>">Delete</a>
-      </td>
-    </tr>
-    <% } %>
-  </table>
+  <div class="container">
+    <h2 style="margin-top: 0;">User List</h2>
+    <table>
+      <tr>
+        <th>Email</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Address</th>
+        <th>Action</th>
+      </tr>
+      <% for(let i=0; i < datalist.length; i++) { %>
+      <tr>
+        <td><%= datalist[i].email %></td>
+        <td><%= datalist[i].firstName %></td>
+        <td><%= datalist[i].lastName %></td>
+        <td><%= datalist[i].address %></td>
+        <td class="action-links">
+          <a href="/edit-crud?id=<%= datalist[i].id %>">Edit</a> | 
+          <a href="/delete-crud?id=<%= datalist[i].id %>">Delete</a>
+        </td>
+      </tr>
+      <% } %>
+    </table>
+  </div>
 </body>
+</html>
