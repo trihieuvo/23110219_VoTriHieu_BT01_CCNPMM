@@ -5,7 +5,7 @@ let router = express.Router();
 
 let initWebRoutes = (app) => {
   router.get('/', (req, res) => {
-    return res.send('Trang chủ Project');
+    return res.send('Võ Trí Hiệu - 23110219');
   });
 
   router.get('/home', homeController.getHomePage); 
